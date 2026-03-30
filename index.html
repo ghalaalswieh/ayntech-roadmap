@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AYNTECH — Roadmap</title>
+  <link rel="stylesheet" href="./assets/css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="logo">AYNTECH</div>
+  <div class="nav-stats">
+    <div class="stat"><div class="stat-num" id="total-count">0</div><div class="stat-label">إجمالي</div></div>
+    <div class="stat"><div class="stat-num" id="done-count">0</div><div class="stat-label">منجز</div></div>
+    <div class="stat"><div class="stat-num" id="progress-count">0</div><div class="stat-label">جاري</div></div>
+    <div class="stat"><div class="stat-num" id="blocked-count">0</div><div class="stat-label">موقوف</div></div>
+  </div>
+</nav>
+
+<main>
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>تقدم الاستقرار التقني</span>
+      <span id="pct-label">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+  </div>
+  <div id="board"></div>
+</main>
+
+<!-- MODAL -->
+<div class="overlay" id="overlay" onclick="closeIfOutside(event)">
+  <div class="modal">
+    <button class="btn-close" onclick="closeModal()">✕</button>
+    <h2 id="m-title"></h2>
+    <p class="modal-desc" id="m-desc"></p>
+    <label>الحالة</label>
+    <div class="status-row">
+      <div class="status-opt" onclick="setStatus('todo')" id="opt-todo">لم يبدأ</div>
+      <div class="status-opt" onclick="setStatus('inprogress')" id="opt-inprogress">جاري</div>
+      <div class="status-opt" onclick="setStatus('done')" id="opt-done">منجز</div>
+      <div class="status-opt" onclick="setStatus('blocked')" id="opt-blocked">موقوف</div>
+    </div>
+    <label>ملاحظات</label>
+    <textarea id="m-notes" placeholder="أضف ملاحظات، تحديثات، أو روابط..."></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="saveTask()">حفظ</button>
+      <button class="btn btn-secondary" onclick="closeModal()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+  <script src="./assets/js/data.js"></script>
+  <script src="./assets/js/store.js"></script>
+  <script src="./assets/js/ui.js"></script>
+  <script src="./assets/js/main.js"></script>
+</body>
+</html>
+
